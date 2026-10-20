@@ -276,6 +276,17 @@ public final class Area: Sendable {
         area_subtract(ref, other.ref)
     }
 
+    /// Offset every curve in the area: positive `inwards` shrinks the region,
+    /// negative grows it.  Modifies this area in place.
+    ///
+    /// This is how a cutter-compensated profile is made — grow the part outline by
+    /// the tool radius for an outside cut, shrink it for an inside one.  Arcs come
+    /// through as arcs, concentric with the originals, so the result is the exact
+    /// offset curve and not a polygon that approximates it.
+    public func offset(_ inwards: Double) {
+        area_offset(ref, inwards)
+    }
+
     // MARK: Reading back stored curves
 
     /// All curves currently stored in the area (boundary + islands).

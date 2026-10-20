@@ -90,6 +90,12 @@ void area_curves_free(AreaCurvesRef curves);
 // Boolean operations (modify target area in place)
 // ---------------------------------------------------------------------------
 
+/// Offset every curve in the area by `inwards_value`: positive shrinks the
+/// region, negative grows it.  Arcs stay arcs — an offset arc is concentric with
+/// the original — so a profile offset through here keeps the exact geometry
+/// rather than a chord approximation of it.
+void area_offset(AreaRef area, double inwards_value);
+
 /// target = target ∪ other
 void area_unite(AreaRef target, AreaRef other);
 

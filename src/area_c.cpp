@@ -108,6 +108,10 @@ extern "C" void area_curves_free(AreaCurvesRef curves) {
 // Boolean operations
 // ---------------------------------------------------------------------------
 
+extern "C" void area_offset(AreaRef area, double inwards_value) {
+    area->area.Offset(inwards_value);
+}
+
 extern "C" void area_unite(AreaRef target, AreaRef other) {
     target->area.Union(other->area);
 }
